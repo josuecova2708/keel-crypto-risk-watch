@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All user-facing copy lives in `src/content/copy.ts`; components import from it and hold no literal copy. Why: the user wants one file to edit text.
+- Analytics events go through `track()` in `src/lib/analytics.ts`, typed by `AnalyticsEvents`; never push to `window.dataLayer` directly. Why: one typed place for event names and params.
+- The signup form submits through the server function in `src/lib/signup.functions.ts`, which posts to the server-only `WEBHOOK_URL` env var. Why: the webhook address must not reach the browser.
+- Styling uses the tokens in `src/styles.css` (no shadows, no radius, no gradients). Why: fixed editorial Swiss direction.
